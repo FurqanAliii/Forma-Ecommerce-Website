@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Forma · Portfolio</title>
+<style>
+@font-face{font-family:News;src:url(docs/media/newsreader-latin-wght-normal.woff2)}
+@font-face{font-family:DM;src:url(docs/media/dm-sans-latin-wght-normal.woff2)}
+body{margin:auto;max-width:1060px;padding:4vw;background:#fcfaf5;color:#283024;font:17px/1.5 DM,sans-serif}
+header{letter-spacing:3px;font-size:13px}h1,h2{font:440 clamp(44px,6vw,78px)/1 News,serif;margin:36px 0 18px;letter-spacing:-.03em}h2{font-size:36px}img{width:100%;display:block;border-radius:10px}a{color:#414c38;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0}nav a{background:#414c38;color:white;text-decoration:none;padding:13px 22px;border-radius:6px}nav a:hover{background:#263521}summary{cursor:pointer;border-top:1px solid #cccebf;padding:16px 0}details img{margin:16px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:5vw}@media(max-width:720px){main{display:block}}li{margin:10px 0}
+</style><header>FORMA &nbsp; / &nbsp; PORTFOLIO &nbsp; / &nbsp; DECEMBER 2026</header>
+<h1>Furniture, from discovery to delivery</h1>
+<p>Explore the store, then follow a customer order through the FastAPI backend and PostgreSQL database.</p>
+<nav><a href="Forma-preview.html">Try the offline store ↗</a><a href="Forma-Case-Study.pdf">Read the case study ↗</a></nav>
+<img src="web/public/home.webp" alt="Forma living collection">
+<main><div><h2>Show the experience</h2>
+<p>Ask Mira for “Lamps under $300”, then “under $180”. The preview uses local rules. Run the full project for accounts, order tracking and the staff dashboard.</p>
+<ul><li><a href="docs/Demo-and-QA.md">Demo script, test results and launch checklist</a></li><li><a href="docs/Case-study.html">Editable case study</a></li></ul></div>
+<div><h2>Run the project</h2><p>Use the Markdown guides below in your text editor. Start with the README for Docker setup or local development.</p>
+<ul><li><a href="README.md">Setup and deployment</a></li><li><a href="docs/Engineering.md">Architecture, data model and API guide</a></li><li><a href="docs/openapi.json">OpenAPI specification</a></li></ul></div></main>
+<h2>Explore six diagrams</h2><p>Expand a workflow to inspect it. Choose SVG to zoom or DOT to edit the source.</p>
+<details><summary>Customer journey</summary><a href="docs/diagrams/shopping.svg">Open SVG</a> · <a href="docs/diagrams/shopping.dot">Edit DOT</a><img alt="Customer journey" src="docs/diagrams/shopping.svg"></details>
+<details><summary>Application architecture</summary><a href="docs/diagrams/architecture.svg">Open SVG</a> · <a href="docs/diagrams/architecture.dot">Edit DOT</a><img alt="Application architecture" src="docs/diagrams/architecture.svg"></details>
+<details><summary>Order and payment states</summary><a href="docs/diagrams/orders.svg">Open SVG</a> · <a href="docs/diagrams/orders.dot">Edit DOT</a><img alt="Order and payment states" src="docs/diagrams/orders.svg"></details>
+<details><summary>Mira chat routing</summary><a href="docs/diagrams/mira.svg">Open SVG</a> · <a href="docs/diagrams/mira.dot">Edit DOT</a><img alt="Mira chat routing" src="docs/diagrams/mira.svg"></details>
+<details><summary>Daily inventory planning</summary><a href="docs/diagrams/inventory.svg">Open SVG</a> · <a href="docs/diagrams/inventory.dot">Edit DOT</a><img alt="Daily inventory planning" src="docs/diagrams/inventory.svg"></details>
+<details><summary>Database model</summary><a href="docs/diagrams/data-model.svg">Open SVG</a> · <a href="docs/diagrams/data-model.dot">Edit DOT</a><img alt="Database model" src="docs/diagrams/data-model.svg"></details>
+<p>Database connections in the diagram show logical relationships. The SQL schema does not declare foreign keys.</p></html>

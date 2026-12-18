@@ -1,0 +1,22 @@
+digraph Forma {
+ graph [rankdir=LR bgcolor="transparent" pad=.16 nodesep=.42 ranksep=.5 fontname="DejaVu Sans"]
+ node [shape=box style="rounded,filled" color="#C4CAB8" fillcolor="#EEF1E8" fontname="DejaVu Sans" fontcolor="#283123" fontsize=15 margin=".22,.16"]
+ edge [color="#75806B" penwidth=1.4 arrowsize=.72 fontname="DejaVu Sans" fontcolor="#4B5543" fontsize=12]
+ 
+ user[label="Browser\nShopper or staff"]
+ edgeproxy[label="Caddy\nPublic entry"]
+ web[label="Next.js\nStorefront"]
+ api[label="FastAPI\nBusiness rules" fillcolor="#404B39" fontcolor="white"]
+ db[label="PostgreSQL\nStore records"]
+ ai[label="Gemini\nOptional" fillcolor="#F6E6D8"]
+ card[label="Stripe Checkout\nOptional" fillcolor="#F6E6D8"]
+ user->edgeproxy [label=" HTTPS"]
+ edgeproxy->web[label=" Pages"]
+ edgeproxy->api[label=" /api/*"]
+ web->api[label=" Catalog"]
+ api->db[dir=both]
+ api->ai[style=dashed]
+ api->card[style=dashed]
+ card->edgeproxy[style=dashed label=" Signed payment events" constraint=false]
+
+}

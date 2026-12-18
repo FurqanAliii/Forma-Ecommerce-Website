@@ -1,0 +1,20 @@
+digraph Forma {
+ graph [rankdir=LR bgcolor="transparent" pad=.16 nodesep=.42 ranksep=.5 fontname="DejaVu Sans"]
+ node [shape=box style="rounded,filled" color="#C4CAB8" fillcolor="#EEF1E8" fontname="DejaVu Sans" fontcolor="#283123" fontsize=15 margin=".22,.16"]
+ edge [color="#75806B" penwidth=1.4 arrowsize=.72 fontname="DejaVu Sans" fontcolor="#4B5543" fontsize=12]
+ 
+ start[label="Reserve stock\nCalculate total"]
+ pending[label="Awaiting payment"]
+ confirmed[label="Confirmed"]
+ paid[label="Paid"]
+ expired[label="Expired\nRestore stock" fillcolor="#F6E6D8"]
+ ship[label="Shipped"]
+ end[label="Delivered" fillcolor="#404B39" fontcolor=white]
+ start->confirmed[label=" Cash on delivery"]
+ start->pending[label=" Card"]
+ pending->paid[label=" Verified payment"]
+ pending->expired[label=" Session expires"]
+ {paid confirmed}->ship[label=" Staff"]
+ ship->end[label=" Staff"]
+
+}

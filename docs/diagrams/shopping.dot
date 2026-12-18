@@ -1,0 +1,20 @@
+digraph Forma {
+ graph [rankdir=LR bgcolor="transparent" pad=.16 nodesep=.42 ranksep=.5 fontname="DejaVu Sans"]
+ node [shape=box style="rounded,filled" color="#C4CAB8" fillcolor="#EEF1E8" fontname="DejaVu Sans" fontcolor="#283123" fontsize=15 margin=".22,.16"]
+ edge [color="#75806B" penwidth=1.4 arrowsize=.72 fontname="DejaVu Sans" fontcolor="#4B5543" fontsize=12]
+ 
+ entry[label="Explore the store"]
+ room[label="Filter by room"]
+ chat[label="Ask Mira"]
+ detail[label="Review a piece\nSize, price, stock" fillcolor="#404B39" fontcolor=white]
+ save[label="Save to wishlist"]
+ bag[label="Adjust bag"]
+ login[label="Sign in or register"]
+ pay[label="Enter address\nChoose payment"]
+ entry->{room chat}
+ {room chat}->detail
+ detail->save
+ save->detail[constraint=false label=" Revisit"]
+ detail->bag->login->pay
+
+}

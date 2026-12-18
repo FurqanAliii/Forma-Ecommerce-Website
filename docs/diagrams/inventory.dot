@@ -1,0 +1,20 @@
+digraph Forma {
+ graph [rankdir=LR bgcolor="transparent" pad=.16 nodesep=.42 ranksep=.5 fontname="DejaVu Sans"]
+ node [shape=box style="rounded,filled" color="#C4CAB8" fillcolor="#EEF1E8" fontname="DejaVu Sans" fontcolor="#283123" fontsize=15 margin=".22,.16"]
+ edge [color="#75806B" penwidth=1.4 arrowsize=.72 fontname="DejaVu Sans" fontcolor="#4B5543" fontsize=12]
+ 
+ timer[label="Hourly check"]
+ run[label="Staff requests plan"]
+ stats[label="Seven days of sales\nCurrent stock"]
+ target[label="Target stock\nHigher of 6 or 2 × sold" fillcolor="#404B39" fontcolor=white]
+ need[label="Positive shortfalls"]
+ note[label="Optional AI summary" fillcolor="#F6E6D8"]
+ staff[label="Staff review"]
+ timer->stats[label=" Daily report missing"]
+ run->stats
+ stats->target->need
+ need->note[style=dashed]
+ need->staff
+ note->staff[style=dashed]
+
+}

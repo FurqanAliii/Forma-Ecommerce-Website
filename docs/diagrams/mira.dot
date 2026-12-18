@@ -1,0 +1,23 @@
+digraph Forma {
+ graph [rankdir=LR bgcolor="transparent" pad=.16 nodesep=.42 ranksep=.5 fontname="DejaVu Sans"]
+ node [shape=box style="rounded,filled" color="#C4CAB8" fillcolor="#EEF1E8" fontname="DejaVu Sans" fontcolor="#283123" fontsize=15 margin=".22,.16"]
+ edge [color="#75806B" penwidth=1.4 arrowsize=.72 fontname="DejaVu Sans" fontcolor="#4B5543" fontsize=12]
+ 
+ question[label="Shopper message"]
+ track[label="Tracking request"]
+ status[label="Session lookup\nLatest status"]
+ signin[label="Sign-in prompt"]
+ other[label="Shopping question"]
+ model[label="Gemini + catalog\nRecent chat turns" fillcolor="#F6E6D8"]
+ rules[label="Browser rules\nCatalog + FAQs"]
+ output[label="Chat response" fillcolor="#404B39" fontcolor=white]
+ question->{track other}
+ track->status[label=" Signed in"]
+ track->signin[label=" Guest"]
+ other->model[label=" Key configured"]
+ other->rules[label=" No key"]
+ model->rules[label=" Empty result" style=dashed]
+ model->output[label=" Filter IDs"]
+ {status signin rules}->output
+
+}

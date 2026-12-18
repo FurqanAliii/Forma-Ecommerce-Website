@@ -1,0 +1,18 @@
+{$STORE_URL} {
+    request_body {
+        max_size 1MB
+    }
+    encode gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy same-origin
+    }
+    handle /api/* {
+        reverse_proxy api:8000 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}

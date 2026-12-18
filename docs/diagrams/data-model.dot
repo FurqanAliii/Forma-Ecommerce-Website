@@ -1,0 +1,21 @@
+digraph Forma {
+ graph [rankdir=LR bgcolor="transparent" pad=.16 nodesep=.42 ranksep=.5 fontname="DejaVu Sans"]
+ node [shape=box style="rounded,filled" color="#C4CAB8" fillcolor="#EEF1E8" fontname="DejaVu Sans" fontcolor="#283123" fontsize=15 margin=".22,.16"]
+ edge [color="#75806B" penwidth=1.4 arrowsize=.72 fontname="DejaVu Sans" fontcolor="#4B5543" fontsize=12]
+ 
+ node[shape=record style="filled,rounded"]
+ customers[label="{customers|email · PK\lpassword · hash\l}"]
+ sessions[label="{sessions|token · PK, digest\lemail · text\lexpires · timestamp\l}"]
+ orders[label="{orders|id · UUID, PK\lowner · text\lshipping · JSONB\litems · JSONB\ltotal · USD\lstatus · text\lcreated · timestamp\lpayment · text\lcheckout_url · text\l}" fillcolor="#404B39" fontcolor="white"]
+ products[label="{products|id · PK\lname · text\lcategory · text\lmaterial · text\ldimensions · text\lprice · USD\lstock · integer\l}"]
+ reports[label="{inventory_reports|day · PK\lreport · JSONB\l}"]
+ limits[label="{limits|bucket · PK\lhits · integer\lexpiry · timestamp\l}" fillcolor="#F6E6D8"]
+ edge [style=dashed]
+ customers->sessions[label=" email  1 to many"]
+ customers->orders[label=" owner  1 to many"]
+ orders->products[label=" items[].id"]
+ orders->reports[label=" 7-day demand"]
+ products->reports[label=" stock"]
+ {rank=same;customers;limits}
+
+}

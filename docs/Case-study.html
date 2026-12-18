@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Forma | A furniture store with a shopping assistant</title>
+<style>
+@font-face{font-family:DM;src:url(media/dm-sans-latin-wght-normal.woff2)}
+@font-face{font-family:News;src:url(media/newsreader-latin-wght-normal.woff2)}
+@page{size:1200px 800px;margin:0}
+*{box-sizing:border-box}body{font:21px/1.46 DM,sans-serif;color:#303329;background:#d3d4cb;margin:0;counter-reset:page}
+section{width:1200px;height:800px;padding:54px 70px;position:relative;margin:24px auto;background:#fcfaf5;counter-increment:page;break-after:page}
+section:last-child{break-after:auto}section:after{content:"FORMA     /     DESIGN & ENGINEERING                                                                                                                                                0" counter(page) "     /     09";white-space:pre;position:absolute;bottom:26px;left:70px;width:1060px;padding-top:14px;border-top:1px solid #cfcfc3;font:13px DM;letter-spacing:1.65px;color:#59644f}
+header{font-size:15px;font-weight:700;letter-spacing:2.8px;text-transform:uppercase;color:#805034}
+h1,h2,h3{font-family:News,Georgia;font-weight:440;line-height:1.04;margin:0;letter-spacing:-.035em}
+h1{font-size:118px;letter-spacing:.06em;margin:35px 0 0}h2{font-size:60px;margin:30px 0 15px}h3{font-size:32px;margin:0 0 12px}
+p{margin:0 0 18px} .intro{font-size:24px;max-width:995px;color:#525946}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin-top:23px}
+.cols>div{border-top:2px solid #9ba48d;padding-top:20px}
+.map{display:block;width:100%;height:219px;object-fit:contain;margin:8px 0}
+.caption{font-size:16px;letter-spacing:.3px;color:#735336;margin-top:14px}
+.split{display:grid;grid-template-columns:420px 1fr;gap:52px;align-items:center;height:654px}
+.screen{width:100%;box-shadow:0 10px 35px #493a2520}
+.duo{display:flex;gap:18px;justify-content:flex-end}.duo img{width:281px;box-shadow:0 8px 26px #493a251c}
+.cover{background:#34422f;color:#fcfaf5;padding:0}.cover div{padding:44px 70px 0}.cover header,.cover:after{color:#eee8d9}.cover img{width:100%;display:block}.cover p{font:36px News;margin:0}
+.stat{font:68px News;color:#49593e;display:block;margin-bottom:8px}
+@media print{body{background:white}section{margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<section class="cover"><img src="../web/public/home.webp" alt="The ivory Cove sofa in a sunlit room"><div>
+<header>Portfolio case study &nbsp; / &nbsp; Commerce &nbsp; + &nbsp; AI &nbsp; / &nbsp; December 2026</header>
+<h1>FORMA</h1><p>Helping shoppers choose furniture, one question at a time.</p></div></section>
+<section><header>01 &nbsp; / &nbsp; The brief</header><div class="split"><div>
+<h2>From a room<br>to a real order</h2>
+<p>Someone drawn to a furnished room still needs to know which sofa they saw, how wide it is and what it costs. Forma puts a product link directly on the sofa.</p>
+<p>The design challenge was to keep that editorial feel through checkout while giving store staff a way to manage orders and inventory.</p>
+<p class="caption">Independent portfolio concept<br>Product design, full-stack development, AI integration and testing</p>
+</div><div><img class="screen" src="media/home.png" alt="Forma storefront with a sofa hotspot and bestseller cards"><p class="caption">Desktop storefront · Nine sample products across four categories</p></div></div></section>
+<section><header>02 &nbsp; / &nbsp; Shopping experience</header><div class="split"><div>
+<h2>A smaller budget,<br>one follow-up</h2>
+<p>“Lamps under $300” finds two pieces. “Under $180” keeps the lighting category and leaves the $165 Noma Table Lamp. A shopper can open it and return to the conversation.</p>
+<p>On mobile, the headline sits above the photograph. The chat fills the screen so the product names, prices and controls stay readable.</p>
+<p class="caption">The example uses catalog rules. The assistant also handles common Roman Urdu questions.</p>
+</div><div class="duo"><img src="media/mobile.png" alt="Mobile home"><img src="media/mira.png" alt="Chat narrows two lamps to one then replies in Roman Urdu"></div></div></section>
+<section><header>03 &nbsp; / &nbsp; Customer workflow</header><h2>Two ways to find the same piece</h2>
+<p class="intro">Room filters serve shoppers who want to browse. Mira helps those who already have constraints. Both paths open the same product details.</p>
+<img class="map" style="height:207px" src="diagrams/shopping.svg" alt="Browse or chat, inspect, save or add to bag and check out">
+<div class="cols"><div><h3>Before checkout</h3><p>A guest can save favorites and adjust quantities. The browser keeps the wishlist and bag locally. They stay on that device, even after sign-out.</p></div><div><h3>At checkout</h3><p>An account connects the order to the shopper. This adds a sign-in step but makes order history and in-chat status checks possible.</p></div></div></section>
+<section><header>04 &nbsp; / &nbsp; System architecture</header><h2>Where the store makes decisions</h2>
+<p class="intro">Next.js renders the shopping experience. FastAPI calculates prices, manages sessions and records orders in PostgreSQL.</p>
+<img class="map" src="diagrams/architecture.svg" alt="Caddy routes pages to Next.js and API calls to FastAPI with connections to PostgreSQL, Stripe and Gemini">
+<div class="cols"><div><h3>One public entry</h3><p>In the Compose configuration, Caddy routes page and API traffic. The database and API stay on the internal network.</p></div><div><h3>Optional services</h3><p>The dashed routes require provider credentials. Without them, shoppers can still use catalog chat and cash on delivery.</p></div></div></section>
+<section><header>05 &nbsp; / &nbsp; Order workflow</header><h2>What happens on a second click?</h2>
+<p class="intro">A checkout attempt carries a unique order ID. Requests with that same ID run in sequence, so the second one can reuse the first order.</p>
+<img class="map" src="diagrams/orders.svg" alt="Cash orders start confirmed. Pending card orders become paid or expired. Staff ship and deliver eligible orders.">
+<div class="cols"><div><h3>Verified locally</h3><p>Two simultaneous requests for one chair reduced stock by one. When a later line in a different basket failed, the database rolled back the earlier stock change.</p></div><div><h3>Card flow to verify</h3><p>A signed Stripe event marks an order paid after amount and currency checks. Expiry releases stock. Both paths still need a staging test.</p></div></div></section>
+<section><header>06 &nbsp; / &nbsp; Conversational workflow</header><h2>When does Mira call the model?</h2>
+<p class="intro">The interface separates recognized tracking questions from product advice. The customer’s session determines which order status the API returns.</p>
+<img class="map" src="diagrams/mira.svg" alt="Order tracking routes to session lookup. Shopping questions route to catalog rules or Gemini.">
+<div class="cols"><div><h3>What leaves the store</h3><p>With AI enabled, the model receives the prompt, up to three recent non-tracking exchanges and available products. Shoppers should omit personal details.</p></div><div><h3>What stays under store control</h3><p>The API filters suggested IDs against stock. Mira cannot submit an order or change a price. A shopper should still check AI suggestions against their budget.</p></div></div></section>
+<section><header>07 &nbsp; / &nbsp; Inventory workflow</header><h2>Seven chairs sold. How many to reorder?</h2>
+<p class="intro">Start with 12 chairs. Seven orders for one chair each leave five in stock. Two weeks of demand at that pace means a target of 14 chairs.</p>
+<img class="map" style="height:185px" src="diagrams/inventory.svg" alt="An hourly worker or a staff request calculates suggested stock from seven days of demand">
+<div class="cols"><div><span class="stat">14 − 5 = 9</span><p>The report suggests nine more chairs. For slower sellers the target stays at six units. The calculation excludes expired and unpaid pending orders.</p></div><div><h3>Staff decide what to buy</h3><p>The worker checks hourly for a missing daily report. Staff can request a fresh plan after a sale. AI can summarize priorities, while a person handles purchasing and stock receipts.</p></div></div></section>
+<section><header>08 &nbsp; / &nbsp; Evidence &amp; next steps</header><h2>What the prototype proves</h2>
+<p class="intro">The local demo covers a shopper’s first question through staff fulfillment. It uses sample inventory and has no live sales or conversion data.</p>
+<div class="cols"><div><span class="stat">5 tests passed</span>
+<p>Backend checks covered order integrity, catalog matching, budget filtering in the stylist endpoint, restocking and chat context with a simulated model response.</p>
+<h3>Browser walkthrough</h3><p>Chromium exercised mobile chat, sign-up, cash checkout, status lookup, staff restocking advice and delivery updates.</p></div>
+<div><h3>Before launch</h3><p>Verify Docker deployment, live model behavior and Stripe events in staging. Complete account recovery, staff controls and a security review before accepting real orders.</p>
+<h3>What to measure next</h3><p>Track how often shoppers open a recommended piece and how many checkout starts become confirmed or paid orders. Compare assisted and unassisted sessions without recording chat text.</p></div></div></section>
+</html>
